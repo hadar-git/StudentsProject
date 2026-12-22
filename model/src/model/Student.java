@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Objects;
 
-public class Student {
+public class Student implements Comparable<Student> {
 
     private long id;
     private String name;
@@ -98,6 +98,11 @@ public class Student {
     @Override
     public int hashCode() {
         return Objects.hash(id);
+    }
+
+    @Override
+    public int compareTo(Student o) {
+        return id>o.id? 1: id==o.id? 0 : -1;
     }
 
     public static class Builder {

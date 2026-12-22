@@ -4,7 +4,7 @@ import java.time.DayOfWeek;
 import java.time.LocalTime;
 import java.util.Objects;
 
-public class Course {
+public class Course implements Comparable<Course> {
 
     private long id;
     private String name;
@@ -104,6 +104,11 @@ public class Course {
     @Override
     public int hashCode() {
         return Objects.hash(id);
+    }
+
+    @Override
+    public int compareTo(Course o) {
+        return id > o.id ? 1 : id == o.id ? 0 : -1;
     }
 
 }
