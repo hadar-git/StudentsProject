@@ -101,6 +101,53 @@ public class Student {
     }
 
     public static class Builder {
+        private long id;
+        private String name;
+        private String address;
+        private Credentials credentials;
+        private LocalDate birthDate;
+        private HashMap<Course, ArrayList<Integer>> courses= new HashMap<>();
+
+
+        public Builder id(long id) {
+            this.id = id;
+            return this;
+        }
+
+        public Builder name(String name) {
+            this.name = name;
+            return this;
+        }
+
+
+        public Builder address(String address) {
+            this.address = address;
+            return this;
+        }
+
+
+
+        public Builder credentials(Credentials credentials) {
+            this.credentials = credentials;
+            return this;
+        }
+
+
+        public Builder birthDate(LocalDate birthDate) {
+            this.birthDate = birthDate;
+            return this;
+        }
+
+
+        public Builder courses(HashMap<Course, ArrayList<Integer>> courses) {
+            this.courses = courses;
+            return this;
+        }
+
+        public Student build(){
+            return new Student(id,name ,address , credentials, birthDate, courses);
+        }
+        
 
     }
 
