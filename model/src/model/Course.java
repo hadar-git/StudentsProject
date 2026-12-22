@@ -13,4 +13,83 @@ public class Course {
     private int sumHours;
     private double price;
 
+    public Course(long id, String name, DayOfWeek day, LocalTime startTime, LocalTime endTime, int sumHours, double price) {
+        this.id = id;
+        this.name = name;
+        this.day = day;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.sumHours = sumHours;
+        this.price = price;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public DayOfWeek getDay() {
+        return day;
+    }
+
+    public void setDay(DayOfWeek day) {
+        this.day = day;
+    }
+
+    public LocalTime getStartTime() {
+        return startTime;
+    }
+
+    public void setStartTime(LocalTime startTime) {
+        this.startTime = startTime;
+    }
+
+    public LocalTime getEndTime() {
+        return endTime;
+    }
+
+    public void setEndTime(LocalTime endTime) {
+        this.endTime = endTime;
+    }
+
+    public int getSumHours() {
+        return sumHours;
+    }
+
+    public void setSumHours(int sumHours) {
+        this.sumHours = sumHours;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    @Override
+    public String toString() {
+        return "Course{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", day=" + day +
+                ", startTime=" + startTime +
+                ", endTime=" + endTime +
+                ", sumHours=" + sumHours +
+                ", price=" + price +
+                '}';
+    }
+
 }
