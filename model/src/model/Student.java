@@ -14,8 +14,77 @@ public class Student {
     private LocalDate birthDate;
     private HashMap<Course, ArrayList<Integer>> courses;
 
-    public static class Builder {
+    public Student() {
+        this.courses = new HashMap<>();
+    }
 
+    public Student(long id, String name, String address, Credentials credentials, LocalDate birthDate, HashMap<Course, ArrayList<Integer>> courses) {
+        this.id = id;
+        this.name = name;
+        this.address = address;
+        this.credentials = credentials;
+        this.birthDate = birthDate;
+        this.courses = courses;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public Credentials getCredentials() {
+        return credentials;
+    }
+
+    public void setCredentials(Credentials credentials) {
+        this.credentials = credentials;
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public HashMap<Course, ArrayList<Integer>> getCourses() {
+        return courses;
+    }
+
+    public void setCourses(HashMap<Course, ArrayList<Integer>> courses) {
+        this.courses = courses;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", address='" + address + '\'' +
+                ", credentials=" + credentials +
+                ", birthDate=" + birthDate +
+                ", courses=" + courses +
+                '}';
     }
 
     @Override
@@ -29,6 +98,10 @@ public class Student {
     @Override
     public int hashCode() {
         return Objects.hash(id);
+    }
+
+    public static class Builder {
+
     }
 
 }
