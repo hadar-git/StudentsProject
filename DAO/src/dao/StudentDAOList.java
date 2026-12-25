@@ -1,5 +1,7 @@
 package dao;
 
+import dao.exceptions.AlreadyExistsException;
+import dao.exceptions.NotFoundException;
 import model.Credentials;
 import model.Student;
 
@@ -55,17 +57,26 @@ public class StudentDAOList implements StudentDAO{
     }
 
     @Override
-    public void add(Student student) {
+    public void add(Student student) throws AlreadyExistsException {
+        if (isExistById(student.getId())) {
+            throw new AlreadyExistsException("Student " + student.getId() + " already exists");
+        }
         _students.put(student.getId(), student);
     }
 
     @Override
-    public void update(Student student) {
+    public void update(Student student) throws NotFoundException {
+        if (!isExistById(student.getId())) {
+            throw new NotFoundException("Student " + student.getId() + " not found");
+        }
         _students.replace(student.getId(), student);
     }
 
     @Override
-    public void delete(long id) {
+    public void delete(long id) throws NotFoundException {
+        if (!isExistById(id)) {
+            throw new NotFoundException("Student " + id + " not found");
+        }
         _students.remove(id);
     }
 
