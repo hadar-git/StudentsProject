@@ -1,6 +1,7 @@
 package model;
 
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Objects;
@@ -73,6 +74,17 @@ public class Student implements Comparable<Student> {
 
     public void setCourses(HashMap<Course, ArrayList<Integer>> courses) {
         this.courses = courses;
+    }
+
+    public int getAge() {
+        return Period.between(birthDate, LocalDate.now()).getYears();
+    }
+
+    public void addGrade(Course course, int grade) {
+        if (!courses.containsKey(course)) {
+            courses.put(course, new ArrayList<>());
+        }
+        courses.get(course).add(grade);
     }
 
     @Override

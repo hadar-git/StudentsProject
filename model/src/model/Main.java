@@ -3,7 +3,7 @@ package model;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
+import java.util.Arrays;
 
 public class Main {
 
@@ -19,10 +19,15 @@ public class Main {
                 .birthDate(LocalDate.of(2005, 3, 14))
                 .build();
 
-        student.getCourses().put(course, new ArrayList<>());
-        student.getCourses().get(course).add(95);
+        student.addGrade(course, 95);
+        student.addGrade(course, 80);
 
         System.out.println(student);
+        System.out.println("Age: " + student.getAge());
+
+        GradeReport report = new GradeReport(student);
+        System.out.println("Sorted grades: " + Arrays.toString(report.getSortedGrades()));
+        System.out.println(report.buildReport());
     }
 
 }
