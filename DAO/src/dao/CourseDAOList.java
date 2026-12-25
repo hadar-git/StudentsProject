@@ -1,5 +1,7 @@
 package dao;
 
+import dao.exceptions.AlreadyExistsException;
+import dao.exceptions.NotFoundException;
 import model.Course;
 
 import java.time.DayOfWeek;
@@ -50,17 +52,26 @@ public class CourseDAOList implements CourseDAO {
     }
 
     @Override
-    public void add(Course course) {
+    public void add(Course course) throws AlreadyExistsException {
+        if (isExistById(course.getId())) {
+            throw new AlreadyExistsException("Course " + course.getId() + " already exists");
+        }
         _courses.put(course.getId(), course);
     }
 
     @Override
-    public void update(Course course) {
+    public void update(Course course) throws NotFoundException {
+        if (!isExistById(course.getId())) {
+            throw new NotFoundException("Course " + course.getId() + " not found");
+        }
         _courses.replace(course.getId(), course);
     }
 
     @Override
-    public void delete(long id) {
+    public void delete(long id) throws NotFoundException {
+        if (!isExistById(id)) {
+            throw new NotFoundException("Course " + id + " not found");
+        }
         _courses.remove(id);
     }
 
