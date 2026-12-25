@@ -6,6 +6,7 @@ import model.Course;
 import model.Credentials;
 import model.Student;
 
+import java.sql.SQLException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -43,13 +44,13 @@ public class Main {
 
             students.add(new Student.Builder().id(1).name("Another Dana").build());
             System.out.println("This line is not printed");
-        } catch (AlreadyExistsException | NotFoundException e) {
+        } catch (AlreadyExistsException | NotFoundException | SQLException e) {
             System.out.println("Error: " + e.getMessage());
         }
 
         try {
             students.delete(99);
-        } catch (NotFoundException e) {
+        } catch (NotFoundException | SQLException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }
